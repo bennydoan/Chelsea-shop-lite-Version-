@@ -1,0 +1,31 @@
+﻿@if (TempData["Success"] != null)
+{
+    <script src="/lib/jquery/dist/jquery.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/js/toastr.min.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/css/toastr.min.css" />
+
+    <script>
+        toastr.options = {
+            "progressBar": true,
+            "closeButton": true,
+            "timeOut": "3000"
+        };
+        toastr.success('@TempData["Success"]');
+    </script>
+}
+
+@if(TempData["Error"] != null)
+{
+    <script src="/lib/jquery/dist/jquery.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/js/toastr.min.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/css/toastr.min.css" />
+
+    <script>
+        toastr.options = {
+            "progressBar": true,
+            "closeButton": true,
+            "timeOut": "3000"
+        };
+        toastr.error('@TempData["Error"]');
+    </script>
+}

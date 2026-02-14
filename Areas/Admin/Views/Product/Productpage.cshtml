@@ -1,0 +1,50 @@
+﻿@{
+    ViewData["Title"] = "Product";
+}
+
+@model IEnumerable<Product>;
+
+<div class="card shadow border-0 mt-4">
+    @* <input class="" /> *@
+
+
+    <div class="card-header bg-secondary bg-gradient m-lg-0 py-3">
+        <div class="row">
+            <div class="col-12 text-center">
+                <h2>Product List</h2>
+            </div>
+        </div>
+    </div>
+
+    <div class="card-body p-4">
+        <div class="text-end mb-2">
+            <a asp-controller="Product" asp-action="UpSert" class="btn btn-primary"><i class="bi bi-patch-plus"></i> Create Product</a>
+        </div>
+        <table id="productTable" class="table table-bordered table-hover border-primary w-100">
+            <thead>
+                <tr>
+                    <th scope="col">Product Name</th>
+                    <th scope="col">ISBN</th>
+                    <th scope="col">Product Type</th>
+
+                    <th scope="col">Description</th>
+                    <th scope="col">Category</th>
+                    <th scope="col">ListPrice</th>
+                    <th scope="col">Price</th>
+                    <th scope="col">Price10</th>
+                    <th scope="col">Price20</th>
+                    <th scope="col">Action</th>
+                </tr>
+            </thead>
+        </table>
+    </div>
+</div>
+
+
+
+
+ 
+
+@section Scripts {
+    <script src="~/js/Product.js"></script>
+}

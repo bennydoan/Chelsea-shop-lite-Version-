@@ -1,0 +1,54 @@
+﻿@{
+    ViewData["Title"] = "Home Page";
+}
+@model IEnumerable<Product>
+
+ <div class="row pb-3">
+   @foreach(var p in Model)
+    {
+        <div class="col-lg-3 col-sm-6">
+            <div class="row p-2 h-100">
+                <div class="col-12 p-1 h-100">
+                    <div class="card border-0 p-3 shadow border-top border-5 rounded h-100 d-flex flex-column">
+
+                        <img src="@p.ImgUrl" class="card-img-top rounded" style="height:200px; object-fit:cover;" />
+
+                        <div class="card-body pb-0 d-flex flex-column">
+                            <div class="pl-1 flex-grow-1">
+                                <p class="card-title h5 text-dark opacity-75 text-uppercase text-center">
+                                    @p.ProductName
+                                </p>
+
+                                <p class="card-title text-center">
+                                    <b class="text-warning">@Html.Raw(@p.Category.Name)</b>
+                                </p>
+                            </div>
+
+                            <div class="pl-1 flex-grow-1">
+                                <p class="text-dark text-opacity-75 text-center mb-0"> List Price:
+                                    <span class="text-decoration-line-through">@p.ListPrice.ToString("c")</span>
+                                </p>
+
+                                <p class="text-dark fw-bolder text-center">
+                                    <span class="">@p.Price.ToString("c")</span>
+                                </p>
+                            </div>
+                        </div>
+
+                        <div >
+                            <a asp-route-productid="@p.ProductId" asp-controller="Home" asp-action="ProductDetails" class="btn btn-primary bg-gradient border-0 form-control">
+                                Details
+                            </a>
+                        </div>
+                        
+
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    }
+ </div>
+
+
+

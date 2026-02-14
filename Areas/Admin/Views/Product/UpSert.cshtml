@@ -1,0 +1,143 @@
+﻿@*
+    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
+*@
+
+@{
+    ViewData["Title"] = "Product Action";
+}
+
+@model ProductVM
+
+<div class="card shadow border-0 mt-4">
+    <div class="card-header bg-secondary bg-gradient m-lg-0 py-3">
+        <div class="row">
+            <div class="col-12 text-center">
+                <h2>@(Model.product.ProductId != 0 ? "Update" : "Create") Product</h2>
+            </div>
+        </div>
+    </div>
+
+    <div class="card-body p-4">
+        
+        <form method="post" class="row" enctype="multipart/form-data">
+            <input asp-for="product.ProductId" hidden />
+            <input asp-for="product.ImgUrl" hidden/>
+            <div class="row">
+                <div class="col-10">
+                    <div class="border p-3">
+                        <div class="py-2 col-12 form-floating">
+                            <input asp-for="product.ProductName" type="text" class="form-control border-0 shadow" />
+                            <label asp-for="product.ProductName" class="ms-2">Category Name</label>
+                            <span asp-validation-for="product.ProductName" class="text-danger"></span>
+                        </div>
+
+                        <div class="py-2 col-12 form-floating">
+                            <input asp-for="product.ISBN" type="text" class="form-control border-0 shadow" />
+                            <label asp-for="product.ISBN" class="ms-2">ISBN</label>
+                            <span asp-validation-for="product.ISBN" class="text-danger"></span>
+                        </div>
+
+                        <div class="py-2 col-12 form-floating">
+                            <select asp-for="product.CategoryID" asp-items="@Model.CategoryList" class="form-select" aria-label="Default select example">
+                                <option disabled selected>Please select Category</option>
+
+                            </select>
+
+                            <label asp-for="product.CategoryID" class="ms-2">Product Category</label>
+                            <span asp-validation-for="product.CategoryID" class="text-danger"></span>
+                        </div>
+
+                        <div class="py-2 col-12 form-floating">
+                            <input asp-for="product.ProductType" type="text" class="form-control border-0 shadow" />
+                            <label asp-for="product.ProductType" class="ms-2">Product Type</label>
+                            <span asp-validation-for="product.ProductType" class="text-danger"></span>
+                        </div>
+
+                        <div class="py-2 col-12">
+                            <label asp-for="product.ProductDescription" class="ms-2">Product Description</label>
+                            <textarea asp-for="product.ProductDescription" type="text" class="form-control border-0 shadow"></textarea>
+                        </div>
+
+                        <div class="py-2 col-12 form-floating">
+                            <input asp-for="product.ListPrice" type="number" class="form-control border-0 shadow" />
+                            <label asp-for="product.ListPrice" class="ms-2"> ListPrice</label>
+                            <span asp-validation-for="product.ListPrice" class="text-danger"></span>
+                        </div>
+
+                        <div class="py-2 col-12 form-floating">
+                            <input asp-for="product.Price" type="number" class="form-control border-0 shadow" />
+                            <label asp-for="product.Price" class="ms-2">Price</label>
+
+                            <span asp-validation-for="product.Price" class="text-danger"></span>
+                        </div>
+
+                        <div class="py-2 col-12 form-floating">
+                            <input asp-for="product.Price10" type="number" class="form-control border-0 shadow" />
+                            <label asp-for="product.Price10" class="ms-2">Price 10</label>
+
+                            <span asp-validation-for="product.Price10" class="text-danger"></span>
+                        </div>
+
+                        <div class="py-2 col-12 form-floating">
+                            <input asp-for="product.Price20" type="number" class="form-control border-0 shadow" />
+                            <label asp-for="product.Price20" class="ms-2">Price 20</label>
+
+                            <span asp-validation-for="product.Price20" class="text-danger"></span>
+                        </div>
+
+                        <div class="py-2 col-12 form-floating">
+                            <input type="file" name="file" class="form-control border-0 shadow" />
+                            <label asp-for="product.ImgUrl" class="ms-2">Image Url</label>
+
+                        </div>
+
+                        <div class="row pt-2">
+                            @if (Model.product.ProductId == 0)
+                            {
+                                <div class="col-md-3 col-6">
+                                    <button type="submit" class="btn btn-primary form-control">Create</button>
+                                </div>
+                            }
+                            else
+                            {
+                                <div class="col-md-3 col-6">
+                                    <button type="submit" class="btn btn-primary form-control">Edit</button>
+                                </div>
+                            }
+                            <div class="col-md-3 col-6">
+                                <a asp-action="ProductPage" asp-controller="Product" class="btn btn-outline-primary border form-control">Back To List</a>
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <div class="col-2">
+                    <img src="@Model.product.ImgUrl" width="100%" style="border-radius:5px; border: 1px solid #bbb9b9" />
+                </div>
+            </div>
+        </form>
+    </div>
+
+</div>
+
+
+@section Scripts
+{
+    <script>
+        tinymce.init({
+          selector: 'textarea',
+          plugins: [
+            // Core editing features
+            'anchor', 'autolink', 'charmap', 'codesample', 'emoticons', 'lists', 'table', 'visualblocks', 'wordcount',
+          ],
+          toolbar: 'undo redo | blocks fontfamily fontsize | bold italic underline strikethrough | addcomment showcomments | spellcheckdialog a11ycheck typography uploadcare | align lineheight | checklist numlist bullist indent outdent |',
+        });
+    </script>
+
+    @{
+        <partial name="_ValidationScriptsPartial" />
+    }
+}

@@ -1,0 +1,97 @@
+﻿@{
+    ViewData["Title"] = "Order";
+
+    var status = Context.Request.Query["status"];
+
+    var pending = "text-primary";
+    var inprocess = "text-primary";
+    var completed = "text-primary";
+    var approved = "text-primary";
+    var all = "text-primary";
+
+
+    switch(status)
+    {
+        case "pending":
+            pending = "active text-white bg-primary";
+            break;
+        case "inprocess":
+            inprocess = "active text-white bg-primary";
+            break;
+        case "completed":
+            completed = "active text-white bg-primary";
+            break;
+        case "approved":
+            approved = "active text-white bg-primary";
+            break;
+        case "all":
+            all = "active text-white bg-primary";
+            break;
+    }
+
+
+    
+}
+
+
+<div class="card shadow border-0 mt-4">
+    @* <input class="" /> *@
+
+
+    <div class="card-header bg-secondary bg-gradient m-lg-0 py-3">
+        <div class="row">
+            <div class="col-12 text-center">
+                <h2>Order List</h2>
+            </div>
+        </div>
+    </div>
+
+    <div class="card-body p-4">
+
+        <div class="d-flex justify-content-between pb-5 pt-2">
+            <span></span>
+
+            <ul class="list-group list-group-horizontal-sm">
+                <a style="text-decoration:none;" asp-action="OrderPage" asp-controller="Order" asp-route-status="inprocess" >
+                <li class="list-group-item @inprocess">In Process</li>
+                </a>
+
+                <a style="text-decoration:none;" asp-action="OrderPage" asp-controller="Order" asp-route-status="pending">
+                <li class="list-group-item @pending">Payment Pending</li>
+                </a>
+                <a style="text-decoration:none;" asp-action="OrderPage" asp-controller="Order" asp-route-status="completed">
+                <li class="list-group-item @completed">Completed</li>
+                </a>
+                <a style="text-decoration:none;" asp-action="OrderPage" asp-controller="Order" asp-route-status="approved">
+                <li class="list-group-item @approved">Approved</li>
+                </a>
+                
+                <a style="text-decoration:none;" asp-action="OrderPage" asp-controller="Order" asp-route-status="all">
+                <li class="list-group-item @all">All</li>
+                </a>
+            </ul>
+        </div>
+       
+        <table id="OrderTable" class="table table-bordered table-hover border-primary w-100">
+            <thead>
+                <tr>
+                    <th scope="col">ID</th>
+                    <th scope="col">Name</th>
+                    <th scope="col">Phone Number</th>
+                    <th scope="col">Email</th>
+                    <th scope="col">Status</th>
+                    <th scope="col">Total</th>
+                </tr>
+            </thead>
+        </table>
+    </div>
+</div>
+
+
+
+
+
+
+@section Scripts {
+    <script src="~/js/Order.js"></script>
+}

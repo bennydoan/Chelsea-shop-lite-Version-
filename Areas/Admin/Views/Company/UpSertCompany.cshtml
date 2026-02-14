@@ -1,0 +1,93 @@
+﻿
+
+@{
+    ViewData["Title"] = "Company Action";
+}
+
+@model Company
+
+<div class="card shadow border-0 mt-4">
+    <div class="card-header bg-secondary bg-gradient m-lg-0 py-3">
+        <div class="row">
+            <div class="col-12 text-center">
+                <h2>@(Model.CompanyId != 0 ? "Update" : "Create") Company</h2>
+            </div>
+        </div>
+    </div>
+
+    <div class="card-body p-4">
+
+        <form method="post" class="row" enctype="multipart/form-data">
+            <input asp-for="@Model.CompanyId" hidden />
+
+            <div >
+                <div class="">
+                    <div class="border p-3 row">
+                        <div class="py-2 col-12 form-floating">
+                            <input asp-for="@Model.CompanyName" type="text" class="form-control border-0 shadow" />
+                            <label asp-for="@Model.CompanyName" class="ms-2">Company Name</label>
+                            <span asp-validation-for="@Model.CompanyName" class="text-danger"></span>
+                        </div>
+
+                        <div class="py-2 col-md-6 form-floating">
+                            <input asp-for="@Model.StreetAddress" type="text" class="form-control border-0 shadow" />
+                            <label asp-for="@Model.StreetAddress" class="ms-2">Street Address</label>
+                            <span asp-validation-for="@Model.StreetAddress" class="text-danger"></span>
+                        </div>
+
+
+                        <div class="py-2  col-md-6  form-floating">
+                            <input asp-for="@Model.City" type="text" class="form-control border-0 shadow" />
+                            <label asp-for="@Model.City" class="ms-2">City</label>
+                            <span asp-validation-for="@Model.City" class="text-danger"></span>
+                        </div>
+
+                        <div class="py-2  col-md-6  form-floating">
+                            <input asp-for="@Model.PostalCode" type="number" class="form-control border-0 shadow" />
+                            <label asp-for="@Model.PostalCode" class="ms-2"> Postal</label>
+                            <span asp-validation-for="@Model.PostalCode" class="text-danger"></span>
+                        </div>
+
+                        <div class="py-2  col-md-6  form-floating">
+                            <input asp-for="@Model.PhoneNumber" type="number" class="form-control border-0 shadow" />
+                            <label asp-for="@Model.PhoneNumber" class="ms-2">Phone Number</label>
+
+                            <span asp-validation-for="@Model.PhoneNumber" class="text-danger"></span>
+                        </div>
+
+
+
+                        <div class="row pt-2 justify-content-center">
+                            @if (Model.CompanyId == 0)
+                            {
+                                <div class="col-md-3 col-6">
+                                    <button type="submit" class="btn btn-primary form-control">Create</button>
+                                </div>
+                            }
+                            else
+                            {
+                                <div class="col-md-3 col-6">
+                                    <button type="submit" class="btn btn-primary form-control">Edit</button>
+                                </div>
+                            }
+                            <div class="col-md-3 col-6">
+                                <a asp-action="CompanyPage" asp-controller="Company" class="btn btn-outline-primary border form-control">Back To List</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </form>
+    </div>
+
+</div>
+
+
+@section Scripts
+{
+
+
+    @{
+        <partial name="_ValidationScriptsPartial" />
+    }
+}

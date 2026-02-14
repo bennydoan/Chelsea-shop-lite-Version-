@@ -1,0 +1,11 @@
+﻿@model int
+
+<div class="container row pt-4">
+    <div class="col-12 text-center">
+        <h1 class="text-primary text-center">
+            Payment Successful!
+        </h1>
+        Your Order Number Is : @Model <br /><br />
+    </div>
+    <a asp-area="Admin" asp-controller="Order" asp-action="Details" asp-route-orderId="@Model" class="btn btn-primary">Back To Order Details</a>
+</div>

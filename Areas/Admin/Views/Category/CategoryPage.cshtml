@@ -1,0 +1,60 @@
+﻿@{
+    ViewData["Title"] = "Category";
+}
+
+@model IEnumerable<Category>;
+
+<div class="card shadow border-0 mt-4">
+
+    
+    <div class="card-header bg-secondary bg-gradient m-lg-0 py-3">
+        <div class="row">
+            <div class="col-12 text-center">
+                <h2>Category List</h2>
+            </div>
+        </div>
+    </div>
+
+    
+
+    <div class="card-body p-4">
+       <div class="text-end mb-2">
+                <a asp-controller="Category" asp-action="CreateCategory" class="btn btn-primary"><i class="bi bi-patch-plus"></i> Create Category</a>
+       </div>
+        
+
+        <table class="table table-bordered table-hover  border-primary">
+            <thead>
+                <tr>
+
+                    <th scope="col">Category Name</th>
+                    <th scope="col">Display Order</th>
+                    <th scope="col">Action</th>
+
+
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var c in Model.OrderBy(u => u.DisplayOrder))
+                {
+                    <tr>
+                        <td>@c.Name</td>
+                        <td>@c.DisplayOrder</td>
+                        <td>
+                            <a asp-route-id="@c.Id" asp-action="EditCategory" asp-controller="Category" class="btn btn-primary "><i class="bi bi-pencil-square"></i></a>
+
+                            <a asp-route-id="@c.Id" asp-action="DeleteCategory" asp-controller="Category" class="btn btn-danger "><i class="bi bi-archive-fill"></i></a>
+
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+
+</div>
+
+
+
+
+
